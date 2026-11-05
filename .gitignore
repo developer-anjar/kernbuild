@@ -4,6 +4,7 @@
 /dist
 /tmp
 /bazel-out
+/kernbuild-main/
 
 # Local environment configuration
 /.env*
