@@ -44,6 +44,19 @@ const PARTICLES: Point3D[] = [
 function createTeamPositions(count: number): Point3D[] {
   if (count === 1) return [{ x: 0, y: 0, z: 0 }];
 
+  // Keep the five team profiles on a wide, shallow orbit so portraits and
+  // their two-line labels remain separated instead of stacking in the center.
+  if (count === 5) {
+    return Array.from({ length: count }, (_, index) => {
+      const angle = -Math.PI / 2 + index * (Math.PI * 2 / count);
+      return {
+        x: Math.cos(angle) * 224,
+        y: Math.sin(angle) * 218,
+        z: 0,
+      };
+    });
+  }
+
   const goldenAngle = Math.PI * (3 - Math.sqrt(5));
   return Array.from({ length: count }, (_, index) => {
     const vertical = 1 - 2 * (index + 0.5) / count;
