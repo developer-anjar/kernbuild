@@ -79,6 +79,31 @@ export const TEAM_DATA: TeamMember[] = [
     socialLinks: {},
     dummy: false,
   },
+  {
+    id: 'team-005',
+    name: 'Shrushti Ghule',
+    designation: 'Backend Developer',
+    title: 'Backend Developer',
+    accentColor: '#1C91A4',
+    profileImage: '/images/team/shrushti-ghule.jpg',
+    skills: [
+      'Frontend Development',
+      'Backend Development',
+      'API Integration',
+      'Database Management',
+      'HTML',
+      'CSS',
+      'JavaScript',
+      'Node.js',
+      'SQL',
+      'MongoDB',
+      'Java',
+      'Python',
+      'Angular & TypeScript',
+    ],
+    socialLinks: {},
+    dummy: false,
+  },
 ];
 
 export function getTeamMemberById(
