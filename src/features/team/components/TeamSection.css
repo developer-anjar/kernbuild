@@ -348,3 +348,47 @@
     transform: none;
   }
 }
+
+
+@media (max-width: 700px) {
+  .team-section { overflow: clip; }
+  .team-section__heading { padding-inline: .15rem; }
+  .team-section__heading h2 { text-wrap: balance; }
+  .team-section__heading > p:last-child { max-width: 34rem; margin-inline: auto; }
+  .team-experience { grid-template-columns: minmax(0, 1fr); gap: .8rem; }
+  .team-network-wrap { padding-bottom: .35rem; }
+  .team-network { max-width: 440px; }
+  .team-profile-slot { width: 100%; max-width: 640px; }
+  .team-profile {
+    width: 100%;
+    padding: clamp(1.1rem, 4vw, 1.45rem);
+    border-radius: 1.15rem;
+    clip-path: none;
+  }
+  .team-profile__identity { align-items: center; gap: .85rem; }
+  .team-profile__identity > div:last-child { min-width: 0; }
+  .team-profile__identity h3 {
+    overflow-wrap: anywhere;
+    font-size: clamp(1.25rem, 6vw, 1.65rem);
+    line-height: 1.12;
+  }
+  .team-profile__title { font-size: .8rem; overflow-wrap: anywhere; }
+  .team-profile__portrait { flex-basis: 76px; width: 76px; }
+  .team-profile__skills ul { gap: .4rem; }
+  .team-profile__skills li { font-size: .68rem; }
+  .team-navigation {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: .55rem;
+    width: 100%;
+  }
+  .team-navigation__button { min-width: 0; }
+}
+
+@media (max-width: 380px) {
+  .team-profile__identity { align-items: flex-start; }
+  .team-profile__portrait { flex-basis: 64px; width: 64px; }
+  .team-profile__designation { font-size: .7rem; }
+  .team-profile__skills li { font-size: .63rem; padding: .32rem .48rem; }
+  .team-navigation__button { padding-inline: .5rem; font-size: .66rem; }
+}

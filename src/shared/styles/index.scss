@@ -779,3 +779,113 @@ body {
 @media (max-width: 700px) {
   .preloader__bar { width: 180px; }
 }
+
+
+/* Final mobile layout pass: keep content within the viewport and remove
+   desktop-only spacing/scroll effects on touch-sized screens. */
+@media (max-width: 700px) {
+  html, body, #root { width: 100%; max-width: 100%; }
+  body { overflow-x: clip; background-attachment: scroll; }
+  .container { width: min(calc(100% - 2rem), var(--kb-container-max)); }
+  .cinematic-app, .cinematic-app > main, #main-content { min-width: 0; max-width: 100%; }
+  #main-content .section,
+  #main-content .section.section--cinematic {
+    background-attachment: scroll;
+    background-size: auto, auto, auto, auto;
+  }
+  .section-heading { padding-inline: .15rem; }
+  .section-heading h2, .page-heading h1 { text-wrap: balance; }
+  .section-heading > p:last-child, .page-heading > p:last-child {
+    max-width: 36rem;
+    padding-inline: .15rem;
+    font-size: .94rem;
+  }
+  .hero-grid {
+    min-height: 0;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+    padding: 2rem 0 1.5rem;
+  }
+  .hero-copy { min-width: 0; padding: .75rem 0; }
+  .hero-copy h1 {
+    max-width: 100%;
+    font-size: clamp(2.25rem, 10vw, 3.7rem);
+    line-height: 1.04;
+    letter-spacing: -.055em;
+    overflow-wrap: anywhere;
+  }
+  .hero-copy h1 > .hero-wordmark { white-space: normal; overflow-wrap: anywhere; }
+  .hero-tagline { font-size: clamp(1.05rem, 5vw, 1.4rem); }
+  .hero-description { font-size: .94rem; }
+  .hero-actions { width: 100%; justify-content: center; gap: .6rem; }
+  .hero-actions .button { min-height: 46px; padding: .7rem 1rem; font-size: .84rem; }
+  .hero-visual {
+    width: 100%;
+    min-height: 260px;
+    aspect-ratio: 1.05;
+    margin: .25rem auto 1rem;
+    overflow: hidden;
+    border-radius: 1.25rem;
+  }
+  .hero-visual__image { padding: .5rem; }
+  .project-carousel__controls { flex-wrap: wrap; align-items: center; }
+  .project-carousel__status { font-size: .78rem; }
+  .project-carousel__page-grid,
+  .projects-grid { grid-template-columns: minmax(0, 1fr); }
+  .project-card { min-width: 0; }
+  .project-card__image { height: clamp(170px, 54vw, 230px); }
+  .project-card__body { padding: 1.1rem; }
+  .project-card__header-row { flex-wrap: wrap; justify-content: flex-start; }
+  .project-card__actions { flex-wrap: wrap; }
+  .project-card__btn { min-height: 42px; }
+  .case-study-modal-backdrop { padding: .5rem; }
+  .case-study-modal {
+    max-height: 94dvh;
+    border-radius: 14px;
+  }
+  .case-study-modal__header { padding: 1.35rem 1rem 1rem; }
+  .final-cta {
+    width: calc(100% - 2rem);
+    margin-bottom: 1.5rem;
+    padding: 2rem 1.15rem;
+    border-radius: 1.15rem;
+  }
+  .final-cta h2 { font-size: clamp(1.75rem, 8vw, 2.4rem); }
+  .form-grid { grid-template-columns: minmax(0, 1fr); }
+  .form-card { padding: 1rem; }
+  .button, .section-action .button { max-width: 100%; white-space: normal; text-align: center; }
+  .page-heading { padding: 3rem 0 1.75rem; }
+}
+
+@media (max-width: 420px) {
+  .navbar { padding: .45rem 0; }
+  .navbar__container {
+    width: calc(100% - 1rem);
+    max-width: none;
+    height: 54px;
+    gap: .5rem;
+    padding-inline: .75rem;
+  }
+  .navbar__brand-text { font-size: 1rem; }
+  .navbar__brand-tagline { font-size: .56rem; }
+  .navbar__logo-icon img, .navbar__logo-icon svg { width: 2rem; height: 2rem; }
+  .navbar__hamburger { flex: 0 0 36px; width: 36px; height: 36px; }
+  .navbar__nav { left: .5rem; right: .5rem; top: 66px; }
+  .hero-copy h1 { font-size: clamp(2.1rem, 10vw, 2.9rem); }
+  .hero-actions { flex-direction: column; align-items: stretch; }
+  .hero-actions .button { width: 100%; }
+  .project-card__actions { align-items: stretch; }
+  .project-card__btn { justify-content: center; }
+  .section-action { padding-inline: .25rem; }
+  .section-action .button { width: 100%; }
+}
+
+@media (max-width: 700px) and (hover: none) {
+  .project-card:hover, .service-card:hover, .process-card:hover,
+  .reason-card:hover, .statistic-card:hover { translate: none; }
+  .project-card__quick-view { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #main-content .section { background-attachment: scroll; }
+}
