@@ -20,6 +20,7 @@ export const SITE_CONFIG = {
   socialLinks: {
     linkedin: '',
     github: '',
-    instagram: '',
+    instagram: 'https://www.instagram.com/kernbuild.4/',
+    whatsapp: 'https://wa.me/919970902804',
   },
 };

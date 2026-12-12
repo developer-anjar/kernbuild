@@ -81,7 +81,7 @@ export const TEAM_DATA: TeamMember[] = [
   },
   {
     id: 'team-005',
-    name: 'Shrushti Ghule',
+    name: 'Srushti Ghule',
     designation: 'Backend Developer',
     title: 'Backend Developer',
     accentColor: '#1C91A4',

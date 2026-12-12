@@ -106,6 +106,43 @@
     }
   }
 
+  &__social-link--whatsapp,
+  &__social-link--instagram {
+    width: auto;
+    gap: 0.4rem;
+    padding: 0 0.75rem;
+    border-radius: 999px;
+    font-size: 0.75rem;
+  }
+
+  &__social-link--whatsapp {
+    border: 1px solid #25d366;
+    background: var(--color-bg-secondary);
+    color: #128c3e;
+
+    &:hover {
+      border-color: #128c3e;
+      background: var(--color-bg-secondary);
+      color: #128c3e;
+    }
+  }
+
+  &__social-link--instagram {
+    border: 1px solid transparent;
+    background:
+      linear-gradient(var(--color-bg-secondary), var(--color-bg-secondary)) padding-box,
+      linear-gradient(45deg, #feda75 0%, #fa7e1e 28%, #d62976 58%, #962fbf 78%, #4f5bd5 100%) border-box;
+    color: #000;
+
+    &:hover {
+      border-color: transparent;
+      background:
+        linear-gradient(var(--color-bg-secondary), var(--color-bg-secondary)) padding-box,
+        linear-gradient(45deg, #feda75 0%, #fa7e1e 28%, #d62976 58%, #962fbf 78%, #4f5bd5 100%) border-box;
+      color: #000;
+    }
+  }
+
   &__placeholder-text {
     font-size: 0.8125rem;
     color: var(--color-muted);

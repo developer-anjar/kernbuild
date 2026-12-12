@@ -25,6 +25,7 @@ interface ProjectedPoint {
 const NETWORK_WIDTH = 620;
 const NETWORK_HEIGHT = 620;
 const CAMERA_DISTANCE = 760;
+const FIVE_MEMBER_DEPTHS = [60, 60, -180, 120, 120];
 
 const PARTICLES: Point3D[] = [
   { x: -98, y: -204, z: -80 },
@@ -44,21 +45,8 @@ const PARTICLES: Point3D[] = [
 function createTeamPositions(count: number): Point3D[] {
   if (count === 1) return [{ x: 0, y: 0, z: 0 }];
 
-  // Keep the five team profiles on a wide, shallow orbit so portraits and
-  // their two-line labels remain separated instead of stacking in the center.
-  if (count === 5) {
-    return Array.from({ length: count }, (_, index) => {
-      const angle = -Math.PI / 2 + index * (Math.PI * 2 / count);
-      return {
-        x: Math.cos(angle) * 224,
-        y: Math.sin(angle) * 218,
-        z: 0,
-      };
-    });
-  }
-
   const goldenAngle = Math.PI * (3 - Math.sqrt(5));
-  return Array.from({ length: count }, (_, index) => {
+  const positions = Array.from({ length: count }, (_, index) => {
     const vertical = 1 - 2 * (index + 0.5) / count;
     const radius = Math.sqrt(1 - vertical * vertical);
     const angle = index * goldenAngle;
@@ -69,6 +57,14 @@ function createTeamPositions(count: number): Point3D[] {
       z: Math.sin(angle) * radius * 120,
     };
   });
+
+  // Keep all five profiles separated as the network rotates toward each member.
+  if (count === 5) {
+    positions.forEach((position, index) => {
+      position.z = FIVE_MEMBER_DEPTHS[index];
+    });
+  }
+  return positions;
 }
 
 function createNetworkEdges(count: number) {
