@@ -67,7 +67,7 @@ export const TEAM_DATA: TeamMember[] = [
     designation: 'Backend Developer',
     title: 'Backend Developer',
     accentColor: '#1C91A4',
-    profileImage: '/images/team/srushti-ghule.jpg',
+    profileImage: '/images/team/shrushti-ghule.jpg',
     skills: [
       'Frontend Development',
       'Backend Development',
