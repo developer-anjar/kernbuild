@@ -3,6 +3,7 @@ import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { Route, Routes, useLocation } from 'react-router-dom';
 import { HomePage } from '../../features/home/pages/HomePage';
+import { SeoHead } from '../../shared/seo/SeoHead';
 
 const ProjectsPage = lazy(() => import('../../features/projects/pages/ProjectsPage').then(module => ({ default: module.ProjectsPage })));
 const ProjectsDetailPage = lazy(() => import('../../features/projects/pages/ProjectsDetailPage').then(module => ({ default: module.ProjectsDetailPage })));
@@ -23,22 +24,11 @@ const pageRevealSelectors = [
   '.section-action',
 ].join(',');
 
-const pageTitles: Record<string, string> = {
-  '/': 'KernBuild | Build from the Core',
-  '/projects': 'Projects | KernBuild',
-  '/contact': 'Contact | KernBuild',
-  '/feedback': 'Feedback | KernBuild',
-  '/privacy': 'Privacy Policy | KernBuild',
-  '/terms': 'Terms & Conditions | KernBuild',
-};
-
 export function AppRoutes() {
   const location = useLocation();
   const routeRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const match = Object.keys(pageTitles).find(titlePath => location.pathname === titlePath || location.pathname.startsWith(`${titlePath}/`));
-    document.title = match ? pageTitles[match] : 'KernBuild | Build from the Core';
     const route = routeRef.current;
     if (!route) return;
 
@@ -97,21 +87,24 @@ export function AppRoutes() {
   }, [location.pathname]);
 
   return (
-    <main id="main-content">
-      <div ref={routeRef} className="route-layer">
-        <Suspense fallback={<p className="route-loading" role="status">Loading page…</p>}>
-          <Routes>
-            <Route path="/" element={<HomePage />} />
-            <Route path="/projects" element={<ProjectsPage />} />
-            <Route path="/projects/:slug" element={<ProjectsDetailPage />} />
-            <Route path="/contact" element={<ContactPage />} />
-            <Route path="/feedback" element={<FeedbackPage />} />
-            <Route path="/privacy" element={<LegalPage kind="privacy" />} />
-            <Route path="/terms" element={<LegalPage kind="terms" />} />
-            <Route path="*" element={<NotFoundPage />} />
-          </Routes>
-        </Suspense>
-      </div>
-    </main>
+    <>
+      <SeoHead pathname={location.pathname} />
+      <main id="main-content">
+        <div ref={routeRef} className="route-layer">
+          <Suspense fallback={<p className="route-loading" role="status">Loading page…</p>}>
+            <Routes>
+              <Route path="/" element={<HomePage />} />
+              <Route path="/projects" element={<ProjectsPage />} />
+              <Route path="/projects/:slug" element={<ProjectsDetailPage />} />
+              <Route path="/contact" element={<ContactPage />} />
+              <Route path="/feedback" element={<FeedbackPage />} />
+              <Route path="/privacy" element={<LegalPage kind="privacy" />} />
+              <Route path="/terms" element={<LegalPage kind="terms" />} />
+              <Route path="*" element={<NotFoundPage />} />
+            </Routes>
+          </Suspense>
+        </div>
+      </main>
+    </>
   );
 }

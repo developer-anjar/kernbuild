@@ -1,5 +1,11 @@
 {
   "rewrites": [
+    { "source": "/projects", "destination": "/projects/index.html" },
+    { "source": "/projects/:slug", "destination": "/projects/:slug/index.html" },
+    { "source": "/contact", "destination": "/contact/index.html" },
+    { "source": "/feedback", "destination": "/feedback/index.html" },
+    { "source": "/privacy", "destination": "/privacy/index.html" },
+    { "source": "/terms", "destination": "/terms/index.html" },
     { "source": "/:path*", "destination": "/index.html" }
   ]
 }

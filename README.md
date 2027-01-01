@@ -28,6 +28,8 @@ npm run preview
 
 The static production site is written to `dist/`. `vercel.json` provides a single-page-app rewrite so direct navigation to React routes works on Vercel. Other static hosts should be configured to serve `index.html` for client-side routes.
 
+The production build also writes route-specific HTML metadata for every known page and project case study, plus `sitemap.xml`. Keep the canonical site origin in `src/shared/seo/metadata.ts` aligned with the deployed HTTPS domain when changing hosts. `public/robots.txt` points crawlers to the generated sitemap, and `public/social-preview.png` is the shared 1200 × 630 social preview image.
+
 ## Content and routes
 
 - `src/features/` groups pages, sections, components, data, and types by feature.
