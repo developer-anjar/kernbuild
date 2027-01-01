@@ -17,7 +17,6 @@ export function ProjectsDetailPage() {
   }, [slug]);
 
   if (notFound) {
-    document.title = 'Project not found | KernBuild';
     return (
       <section className="section">
         <div className="container">
@@ -37,7 +36,6 @@ export function ProjectsDetailPage() {
   }
 
   if (!project) {
-    document.title = 'Loading project | KernBuild';
     return (
       <section className="section">
         <div className="container">
@@ -47,7 +45,6 @@ export function ProjectsDetailPage() {
     );
   }
 
-  document.title = `${project.title} — Case Study | KernBuild`;
   const related = getRelatedProjects(project);
   const study = project.caseStudy;
 
